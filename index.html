@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tasnime Sahli | Developer & Designer</title>
-    <meta name="description" content="Portfolio of Tasnime Sahli, Web Developer and UI/UX Designer from Tangier, Morocco.">
+    <title>Tasnime Sahli | Full-Stack Developer & Designer</title>
+    <meta name="description" content="Portfolio of Tasnime Sahli, Full-Stack Developer with complementary skills in UI/UX Design, Graphic Creation, Photo Editing, and Video Editing from Tangier, Morocco.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
@@ -16,398 +16,784 @@
 </head>
 <body>
 
-    <!-- Animated Background (Cubes + Gradient) -->
-    <div class="floating-cubes">
-        <div class="cube cube-1"></div>
-        <div class="cube cube-2"></div>
-        <div class="cube cube-3"></div>
-        <div class="cube cube-4"></div>
-        <div class="cube cube-5"></div>
-    </div>
-    <div class="bg-gradient"></div>
+    <!-- Subtle Ambient Background -->
+    <div class="bg-ambient" aria-hidden="true"></div>
+
+    <!-- Soft Glowing Custom Cursor Follower -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
     <!-- Navigation -->
-    <header class="navbar glass-panel">
+    <header class="navbar glass-panel" id="navbar">
         <div class="nav-container">
+            <a href="#hero" class="logo" aria-label="Tasnime Sahli home">
+                Tasnime<span class="logo-dot">.</span>
+            </a>
 
-            <nav class="nav-links">
+            <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
                 <a href="#about" class="interactive-link" data-i18n="nav_about">About</a>
+                <a href="#education" class="interactive-link" data-i18n="nav_education">Education</a>
                 <a href="#skills" class="interactive-link" data-i18n="nav_skills">Skills</a>
+                <a href="#design" class="interactive-link" data-i18n="nav_design">Design</a>
                 <a href="#projects" class="interactive-link" data-i18n="nav_projects">Projects</a>
-                <a href="#contact" class="interactive-link" data-i18n="nav_contact">Contact</a>
+                <a href="#contact" class="interactive-link nav-mobile-contact" data-i18n="nav_contact">Contact</a>
             </nav>
-            <div class="controls">
-                <button id="sound-toggle" aria-label="Toggle Sound" class="sound-off interactive-btn" title="Enable Sound Effects">
-                    <i class="fas fa-volume-mute"></i>
+
+            <div class="nav-right">
+                <div class="controls">
+                    <select id="language-switcher" aria-label="Language Switcher" class="interactive-select">
+                        <option value="en">EN</option>
+                        <option value="fr">FR</option>
+                        <option value="ar">AR</option>
+                    </select>
+                </div>
+                <a href="#contact" class="btn btn-nav-contact interactive-btn" data-i18n="nav_contact">Contact</a>
+                <button class="mobile-menu-btn interactive-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
                 </button>
-                <select id="language-switcher" aria-label="Language Switcher" class="interactive-select">
-                    <option value="en">EN</option>
-                    <option value="fr">FR</option>
-                    <option value="ar">AR</option>
-                </select>
             </div>
-            <button class="mobile-menu-btn interactive-btn" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
         </div>
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     </header>
 
     <main class="main-container">
-        
-        <!-- HERO SECTION -->
-        <section id="hero" class="hero-section reveal-up">
-            <div class="hero-content text-center">
-                <div class="hero-badge glass-card mb-2">
-                    <span class="status-dot"></span> <span data-i18n="available_status">Available for Internship</span>
+
+        <!-- 1. HERO / INTRODUCTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-content reveal-up visible">
+                    <div class="hero-badge glass-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="available_status">Available for Work</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span data-i18n="hero_hello">Hi, I'm</span>
+                        <span class="text-primary">Tasnime Sahli</span>
+                    </h1>
+
+                    <h2 class="hero-subtitle text-accent" data-i18n="role">Full-Stack Developer & Designer</h2>
+                    <p class="hero-meta text-sm" data-i18n="role_meta">UI/UX · Graphic Creation · Photo & Video Editing</p>
+
+                    <p class="hero-intro text-muted" data-i18n="hero_intro">
+                        Passionate about building modern, responsive full-stack web applications and crafting clean visual experiences. Based in Tangier, Morocco.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary interactive-btn">
+                            <span data-i18n="view_projects">View Projects</span>
+                            <i class="fas fa-arrow-right rtl-flip" aria-hidden="true"></i>
+                        </a>
+                        <a href="assets/cv/Tasnime_Sahli_CV.pdf" download class="btn btn-outline interactive-btn">
+                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                            <span data-i18n="download_cv">Download CV</span>
+                        </a>
+                    </div>
+
+                    <div class="social-links-inline">
+                        <a href="https://github.com/tasnimesahli" target="_blank" rel="noopener noreferrer" class="interactive-btn" aria-label="GitHub" title="GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tasnime-sahli-476ab13bb/" target="_blank" rel="noopener noreferrer" class="interactive-btn" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:tasnimsahli97@gmail.com" class="interactive-btn" aria-label="Email" title="Email">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
-                <h1 class="hero-title">
-                    <span data-i18n="hero_hello">Hi, I'm</span> <span class="text-primary">Tasnime Sahli</span>
-                </h1>
-                <h2 class="hero-subtitle text-accent" data-i18n="role">Web Developer & UI/UX Designer</h2>
-                <p class="hero-intro text-muted mx-auto" data-i18n="hero_intro">Passionate about building modern, responsive websites and designing intuitive user experiences. Crafting elegant digital solutions from Tangier, Morocco.</p>
-                
-                <div class="hero-actions mt-3 flex-center">
-                    <a href="#projects" class="btn btn-primary interactive-btn"><span data-i18n="view_projects">View Projects</span> <i class="fas fa-arrow-right"></i></a>
-                    <a href="assets/cv/Tasnime_Sahli_CV.pdf" download class="btn btn-outline interactive-btn"><i class="fas fa-file-pdf"></i> <span data-i18n="download_cv">Download CV</span></a>
-                </div>
-                <div class="social-links-inline mt-2 flex-center">
-                    <a href="https://github.com/tasnimesahli" target="_blank" class="interactive-btn"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/tasnime-sahli-476ab13bb" target="_blank" class="interactive-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:tasnimsahli97@gmail.com" class="interactive-btn"><i class="fas fa-envelope"></i></a>
+
+                <div class="hero-media reveal-up visible">
+                    <div class="photo-frame">
+                        <img
+                            src="assest/photo.png"
+                            alt="Portrait photograph of Tasnime Sahli"
+                            data-i18n-alt="photo_alt"
+                            class="profile-photo"
+                            loading="eager"
+                            decoding="async"
+                        >
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ABOUT & EDUCATION -->
+        <!-- 2. ABOUT ME -->
         <section id="about" class="section reveal-up">
-            <div class="section-header text-center mb-3">
-                <h3 class="section-title" data-i18n="about_title">Education & Background</h3>
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="about_me_title">About Me</h2>
                 <div class="title-underline"></div>
             </div>
-            <div class="grid-2-col">
-                <div class="glass-card p-3">
-                    <div class="icon-circle mb-2"><i class="fas fa-user-graduate"></i></div>
-                    <h4 data-i18n="who_am_i">My Journey</h4>
-                    <p class="text-muted mt-1" data-i18n="about_desc">I am an 18-year-old student focusing on front-end, back-end, and UI/UX design. I bridge the gap between aesthetics and functionality, ensuring projects look beautiful and run flawlessly.</p>
-                </div>
-                <div class="glass-card p-3 timeline-card">
-                    <div class="timeline-item">
-                        <div class="timeline-dot primary-dot"></div>
-                        <h4 class="text-primary" data-i18n="edu_solicode">Solicode</h4>
-                        <p class="timeline-date"><span class="badge badge-accent" data-i18n="present">Present</span></p>
-                        <p class="text-sm text-muted" data-i18n="edu_web_desc">Learning full-stack web development and UI/UX design with a focus on real-world applications.</p>
+
+            <div class="glass-card about-card">
+                <div class="about-main">
+                    <div class="icon-circle">
+                        <i class="fas fa-user" aria-hidden="true"></i>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <h4><span data-i18n="edu_bac_title">Bac Science</span></h4>
-                        <p class="timeline-date">2025</p>
-                        <p class="text-sm text-muted" data-i18n="edu_bac_desc">High school diploma specializing in Sciences.</p>
+                    <div>
+                        <h3 class="card-heading" data-i18n="who_am_i">My Journey</h3>
+                        <p class="text-muted about-text" data-i18n="about_desc">
+                            I am a student specializing in full-stack web development, combining front-end interfaces, back-end logic, and database management. Alongside development, I bring complementary skills in UI/UX design, graphic creation, photo editing, and video editing to deliver cohesive digital work.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <span class="highlight-label" data-i18n="about_focus_label">Primary Direction</span>
+                        <span class="highlight-value" data-i18n="about_focus_value">Full-Stack Web Development</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-label" data-i18n="about_location_label">Location</span>
+                        <span class="highlight-value" data-i18n="about_location_value">Tangier, Morocco</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-label" data-i18n="about_creative_label">Creative Side</span>
+                        <span class="highlight-value" data-i18n="about_creative_value">UI/UX & Visual Content</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SKILLS SECTION -->
-        <section id="skills" class="section reveal-up">
-            <div class="section-header text-center mb-3">
-                <h3 class="section-title" data-i18n="tech_skills_title">Technical Skills</h3>
+        <!-- 3. EDUCATION & BACKGROUND (CHRONOLOGICAL: 2025 -> 2026 -> 2027) -->
+        <section id="education" class="section reveal-up">
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="education_title">Education & Background</h2>
                 <div class="title-underline"></div>
             </div>
-            <div class="glass-card p-3">
-                <div class="skills-grid">
-                    <!-- HTML -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">HTML</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="90%"></div></div>
+
+            <div class="edu-year-track reveal-item" aria-label="Academic year progression 2025 to 2027">
+                <span class="year-node">2025</span>
+                <span class="year-connector" aria-hidden="true">
+                    <span class="year-line"></span>
+                    <i class="fas fa-arrow-right rtl-flip"></i>
+                </span>
+                <span class="year-node">2026</span>
+                <span class="year-connector" aria-hidden="true">
+                    <span class="year-line"></span>
+                    <i class="fas fa-arrow-right rtl-flip"></i>
+                </span>
+                <span class="year-node year-node-active">2027</span>
+            </div>
+
+            <div class="glass-card timeline-card">
+                <div class="timeline-track" aria-hidden="true"></div>
+
+                <div class="timeline-item reveal-item stagger-1">
+                    <div class="timeline-dot accent-dot" aria-hidden="true"></div>
+                    <div class="timeline-header">
+                        <h3 class="text-accent" data-i18n="edu_mobile_period">2026–2027</h3>
+                        <span class="badge badge-accent" data-i18n="edu_solicode">SoliCode</span>
                     </div>
-                    <!-- CSS -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">CSS</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="90%"></div></div>
+                    <p class="timeline-program fw-600" data-i18n="edu_mobile_heading">SoliCode — Développement Mobile</p>
+                    <p class="text-sm text-muted" data-i18n="edu_mobile_desc">
+                        Academic year focused on Mobile Development (Développement Mobile) at SoliCode.
+                    </p>
+                </div>
+
+                <div class="timeline-item reveal-item stagger-2">
+                    <div class="timeline-dot primary-dot" aria-hidden="true"></div>
+                    <div class="timeline-header">
+                        <h3 class="text-primary" data-i18n="edu_web_period">2025–2026</h3>
+                        <span class="badge badge-primary" data-i18n="edu_solicode">SoliCode</span>
                     </div>
-                    <!-- MySQL -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">MySQL</span>
-                            <span class="skill-percent">97%</span>
-                        </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill accent-fill" data-width="97%"></div></div>
+                    <p class="timeline-program fw-600" data-i18n="edu_web_heading">SoliCode — Développement Web</p>
+                    <p class="text-sm text-muted" data-i18n="edu_web_desc">
+                        Academic year focused on Web Development (Développement Web) at SoliCode.
+                    </p>
+                </div>
+
+                <div class="timeline-item reveal-item stagger-3">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-header">
+                        <h3>2025</h3>
+                        <span class="badge badge-outline" data-i18n="edu_bac_title">Bac Science</span>
                     </div>
-                    <!-- PHP -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">PHP</span>
-                            <span class="skill-percent">80%</span>
+                    <p class="timeline-program fw-600" data-i18n="edu_bac_title">Bac Science</p>
+                    <p class="text-sm text-muted" data-i18n="edu_bac_desc">
+                        High school diploma specializing in Sciences.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TECHNICAL SKILLS (PRIMARY VISUAL EMPHASIS) -->
+        <section id="skills" class="section skills-primary-section reveal-up">
+            <div class="section-header text-center">
+                <span class="section-eyebrow" data-i18n="primary_badge">Primary Focus</span>
+                <h2 class="section-title" data-i18n="tech_skills_title">Technical Skills</h2>
+                <p class="section-subtitle text-muted mx-auto" data-i18n="tech_skills_subtitle">
+                    Full-stack development is my primary professional direction, supported by structured front-end, back-end, and database technologies.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="glass-card skills-spotlight">
+                <div class="tech-groups-grid">
+                    <!-- Front-End -->
+                    <div class="tech-group tech-group-wide">
+                        <div class="tech-group-header">
+                            <span class="group-icon primary-icon" aria-hidden="true"><i class="fas fa-code"></i></span>
+                            <h3 data-i18n="cat_frontend">Front-End</h3>
                         </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill accent-fill" data-width="80%"></div></div>
+                        <ul class="tech-chip-list">
+                            <li class="tech-chip">
+                                <i class="fab fa-html5" aria-hidden="true"></i>
+                                <span>HTML</span>
+                            </li>
+                            <li class="tech-chip">
+                                <i class="fab fa-css3-alt" aria-hidden="true"></i>
+                                <span>CSS</span>
+                            </li>
+                            <li class="tech-chip">
+                                <i class="fab fa-js" aria-hidden="true"></i>
+                                <span>JavaScript</span>
+                            </li>
+                            <li class="tech-chip">
+                                <i class="fas fa-wind" aria-hidden="true"></i>
+                                <span>Tailwind CSS</span>
+                            </li>
+                            <li class="tech-chip">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                <span>Preline UI</span>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- JavaScript -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">JavaScript</span>
-                            <span class="skill-percent">75%</span>
+
+                    <!-- Back-End -->
+                    <div class="tech-group">
+                        <div class="tech-group-header">
+                            <span class="group-icon accent-icon" aria-hidden="true"><i class="fas fa-server"></i></span>
+                            <h3 data-i18n="cat_backend">Back-End</h3>
                         </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="75%"></div></div>
+                        <ul class="tech-chip-list">
+                            <li class="tech-chip">
+                                <i class="fab fa-php" aria-hidden="true"></i>
+                                <span>PHP</span>
+                            </li>
+                            <li class="tech-chip">
+                                <i class="fab fa-laravel" aria-hidden="true"></i>
+                                <span>Laravel</span>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- Figma -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">Figma</span>
-                            <span class="skill-percent">60%</span>
+
+                    <!-- Database -->
+                    <div class="tech-group">
+                        <div class="tech-group-header">
+                            <span class="group-icon blue-icon" aria-hidden="true"><i class="fas fa-database"></i></span>
+                            <h3 data-i18n="cat_database">Database</h3>
                         </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill design-fill" data-width="60%"></div></div>
+                        <ul class="tech-chip-list">
+                            <li class="tech-chip">
+                                <i class="fas fa-table" aria-hidden="true"></i>
+                                <span>MySQL</span>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- Canva -->
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name fw-600">Canva</span>
-                            <span class="skill-percent">60%</span>
+
+                    <!-- AI Skills -->
+                    <div class="tech-group tech-group-wide">
+                        <div class="tech-group-header">
+                            <span class="group-icon primary-icon" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
+                            <h3 data-i18n="cat_ai">AI Skills</h3>
                         </div>
-                        <div class="progress-bar-bg"><div class="progress-bar-fill design-fill" data-width="60%"></div></div>
+                        <div class="tech-skill-detail">
+                            <ul class="tech-chip-list">
+                                <li class="tech-chip tech-chip-accent">
+                                    <i class="fas fa-brain" aria-hidden="true"></i>
+                                    <span data-i18n="ai_skill_name">AI Prompt Engineering</span>
+                                </li>
+                            </ul>
+                            <p class="tech-skill-desc text-sm text-muted" data-i18n="ai_skill_desc">
+                                Writing effective prompts and using AI tools intelligently to generate ideas, improve workflows, and assist with development and design tasks.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- LANGUAGES SECTION -->
+        <!-- 5. DESIGN & VISUAL CREATION (4 COL DESKTOP / 2 COL MOBILE) -->
+        <section id="design" class="section reveal-up">
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="design_title">Design & Visual Creation</h2>
+                <p class="section-subtitle text-muted mx-auto" data-i18n="design_subtitle">
+                    Complementary creative tools I use for interface prototyping, graphics, photography, and short-form video.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="design-grid">
+                <!-- 1. Interface Design -->
+                <article class="glass-card design-card reveal-item stagger-1">
+                    <div class="design-icon primary-icon" aria-hidden="true">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="design-card-title" data-i18n="design_ui_title">Interface Design</h3>
+                    <p class="design-card-desc text-muted" data-i18n="design_ui_desc">
+                        Wireframing, layout systems, and clean user interfaces.
+                    </p>
+                    <ul class="design-tools">
+                        <li class="design-tool">
+                            <i class="fab fa-figma" aria-hidden="true"></i>
+                            <span>Figma</span>
+                        </li>
+                        <li class="design-tool design-tool-featured">
+                            <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                            <div class="tool-detail">
+                                <span>Google Stitch</span>
+                                <small class="tool-note" data-i18n="stitch_note">AI-powered UI design & prototyping tool</small>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- 2. Graphic Creation -->
+                <article class="glass-card design-card reveal-item stagger-2">
+                    <div class="design-icon accent-icon" aria-hidden="true">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="design-card-title" data-i18n="design_graphic_title">Graphic Creation</h3>
+                    <p class="design-card-desc text-muted" data-i18n="design_graphic_desc">
+                        Visual compositions, social assets, and creative graphics.
+                    </p>
+                    <ul class="design-tools">
+                        <li class="design-tool">
+                            <i class="fas fa-shapes" aria-hidden="true"></i>
+                            <span>Canva</span>
+                        </li>
+                        <li class="design-tool">
+                            <i class="fas fa-paintbrush" aria-hidden="true"></i>
+                            <span>Picsart</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- 3. Photo Editing -->
+                <article class="glass-card design-card reveal-item stagger-3">
+                    <div class="design-icon blue-icon" aria-hidden="true">
+                        <i class="fas fa-sliders"></i>
+                    </div>
+                    <h3 class="design-card-title" data-i18n="design_photo_title">Photo Editing</h3>
+                    <p class="design-card-desc text-muted" data-i18n="design_photo_desc">
+                        Color grading, lighting adjustments, and visual polish.
+                    </p>
+                    <ul class="design-tools">
+                        <li class="design-tool">
+                            <i class="fas fa-image" aria-hidden="true"></i>
+                            <span>Lightroom</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- 4. Video Editing -->
+                <article class="glass-card design-card reveal-item stagger-4">
+                    <div class="design-icon primary-icon" aria-hidden="true">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="design-card-title" data-i18n="design_video_title">Video Editing</h3>
+                    <p class="design-card-desc text-muted" data-i18n="design_video_desc">
+                        Cutting, pacing, transitions, and dynamic visual storytelling.
+                    </p>
+                    <ul class="design-tools">
+                        <li class="design-tool">
+                            <i class="fas fa-scissors" aria-hidden="true"></i>
+                            <span>CapCut</span>
+                        </li>
+                        <li class="design-tool">
+                            <i class="fas fa-clapperboard" aria-hidden="true"></i>
+                            <span>Funimate</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. LANGUAGES -->
         <section id="languages" class="section reveal-up">
-            <div class="section-header text-center mb-3">
-                <h3 class="section-title" data-i18n="spoken_languages_title">Languages</h3>
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="spoken_languages_title">Languages</h2>
+                <p class="section-subtitle text-muted mx-auto" data-i18n="languages_intro">
+                    The languages I speak and work with daily across study, collaboration, and communication.
+                </p>
                 <div class="title-underline"></div>
             </div>
-            <div class="grid-2-col">
-                <div class="glass-card p-3 flex-center-col text-center">
-                    <div class="icon-circle mb-2"><i class="fas fa-globe"></i></div>
-                    <p class="text-muted" data-i18n="languages_intro">My language abilities allow me to communicate effectively in diverse environments, collaborate seamlessly with international teams, and quickly understand technical documentation across the globe.</p>
-                </div>
-                <div class="glass-card p-3">
-                    <div class="language-bars">
-                        <!-- Arabic -->
-                        <div class="lang-item">
-                            <div class="lang-info">
-                                <span class="fw-600" data-i18n="lang_arabic">Arabic</span>
-                                <span class="badge badge-primary" data-i18n="native">Native</span>
-                            </div>
-                            <div class="progress-bar-bg lang-bg">
-                                <div class="progress-bar-fill lang-fill" data-width="100%">
-                                    <div class="progress-arrow"><i class="fas fa-caret-down"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- French -->
-                        <div class="lang-item">
-                            <div class="lang-info">
-                                <span class="fw-600" data-i18n="lang_french">French</span>
-                                <span class="badge badge-accent">B2</span>
-                            </div>
-                            <div class="progress-bar-bg lang-bg">
-                                <div class="progress-bar-fill lang-fill" data-width="75%">
-                                    <div class="progress-arrow"><i class="fas fa-caret-down"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- English -->
-                        <div class="lang-item">
-                            <div class="lang-info">
-                                <span class="fw-600" data-i18n="lang_english">English</span>
-                                <span class="badge badge-accent">B2</span>
-                            </div>
-                            <div class="progress-bar-bg lang-bg">
-                                <div class="progress-bar-fill lang-fill" data-width="75%">
-                                    <div class="progress-arrow"><i class="fas fa-caret-down"></i></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Spanish -->
-                        <div class="lang-item">
-                            <div class="lang-info">
-                                <span class="fw-600" data-i18n="lang_spanish">Spanish</span>
-                                <span class="badge badge-outline">A1</span>
-                            </div>
-                            <div class="progress-bar-bg lang-bg">
-                                <div class="progress-bar-fill lang-fill" data-width="25%">
-                                    <div class="progress-arrow"><i class="fas fa-caret-down"></i></div>
-                                </div>
-                            </div>
-                        </div>
+
+            <div class="languages-grid">
+                <div class="glass-card language-card reveal-item stagger-1">
+                    <div class="language-icon primary-icon" aria-hidden="true">
+                        <i class="fas fa-globe"></i>
                     </div>
+                    <h3 class="language-name" data-i18n="lang_arabic">Arabic</h3>
+                    <span class="badge badge-primary" data-i18n="level_native">Native</span>
+                </div>
+
+                <div class="glass-card language-card reveal-item stagger-2">
+                    <div class="language-icon accent-icon" aria-hidden="true">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="language-name" data-i18n="lang_french">French</h3>
+                    <span class="badge badge-outline" data-i18n="level_basic">Basic Communication</span>
+                </div>
+
+                <div class="glass-card language-card reveal-item stagger-3">
+                    <div class="language-icon blue-icon" aria-hidden="true">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="language-name" data-i18n="lang_english">English</h3>
+                    <span class="badge badge-outline" data-i18n="level_basic">Basic Communication</span>
                 </div>
             </div>
         </section>
 
-        <!-- PROJECTS (TEXT-ONLY) -->
+        <!-- 7. FEATURED PROJECTS (EDITORIAL CASE STUDIES — EXACTLY 3 PROJECTS) -->
         <section id="projects" class="section reveal-up">
-            <div class="section-header text-center mb-3">
-                <h3 class="section-title" data-i18n="projects_title">Featured Projects</h3>
+            <div class="section-header text-center">
+                <span class="section-eyebrow" data-i18n="case_eyebrow">Case Study</span>
+                <h2 class="section-title" data-i18n="projects_title">Featured Projects</h2>
+                <p class="section-subtitle text-muted mx-auto" data-i18n="projects_subtitle">
+                    Selected projects presented as concise case studies covering objective, scope, and verified technical details.
+                </p>
                 <div class="title-underline"></div>
             </div>
-            
-            <div class="project-filters glass-panel mb-3 mx-auto">
-                <button class="filter-btn active interactive-btn" data-filter="all" data-i18n="filter_all">All</button>
-                <button class="filter-btn interactive-btn" data-filter="js">JavaScript</button>
-                <button class="filter-btn interactive-btn" data-filter="php">PHP / MySQL</button>
-                <button class="filter-btn interactive-btn" data-filter="html">HTML/CSS</button>
+
+            <div class="case-studies-list">
+                <!-- 01 — Khayati -->
+                <article class="glass-card case-study reveal-item">
+                    <div class="case-visual case-visual-khayati">
+                        <div class="case-visual-frame">
+                            <span class="case-visual-index">01</span>
+                            <span class="preview-icon" aria-hidden="true"><i class="fas fa-scissors"></i></span>
+                            <span class="preview-label" data-i18n="khayati_name">Khayati</span>
+                            <span class="preview-sublabel" data-i18n="khayati_subtitle">Tailor Management Website</span>
+                            <span class="preview-note" data-i18n="project_preview_pending">Authentic screenshot coming soon</span>
+                        </div>
+                    </div>
+
+                    <div class="case-content">
+                        <div class="case-top-meta">
+                            <span class="case-index">01</span>
+                            <span class="case-sep" aria-hidden="true">/</span>
+                            <span class="case-category">
+                                <i class="fas fa-user-tie text-accent" aria-hidden="true"></i>
+                                <span data-i18n="khayati_type">Client Project</span>
+                            </span>
+                        </div>
+
+                        <div class="case-title-block">
+                            <h3 class="case-title text-primary" data-i18n="khayati_name">Khayati</h3>
+                            <p class="case-subtitle text-accent" data-i18n="khayati_subtitle">Tailor Management Website</p>
+                        </div>
+
+                        <p class="case-desc text-muted" data-i18n="khayati_desc">
+                            A platform that connects clients with local tailors in their city, allowing users to easily find tailors, view their profiles and work, and place orders online from home. The website also allows tailors to create profiles, showcase their work, receive orders, and build their reputation through a rating system. Users can register as either a client or a tailor, and each one gets a personalized experience based on their role.
+                        </p>
+
+                        <dl class="case-spec-grid">
+                            <div class="case-spec-item case-spec-full">
+                                <dt data-i18n="meta_objective">Objective</dt>
+                                <dd data-i18n="khayati_objective">
+                                    Connect clients with local tailors in their city while giving tailors a space to showcase their work, receive orders, and build reputation through ratings.
+                                </dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_scope">Key Features</dt>
+                                <dd data-i18n="khayati_scope">Appointment Booking, Services Listing</dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_tech">Technologies</dt>
+                                <dd>
+                                    <div class="tag-cloud">
+                                        <span class="tech-tag">PHP</span>
+                                        <span class="tech-tag">MySQL</span>
+                                        <span class="tech-tag">JavaScript</span>
+                                        <span class="tech-tag">HTML/CSS</span>
+                                    </div>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
+
+                <!-- 02 — BeautyHub -->
+                <article class="glass-card case-study case-study-reverse reveal-item">
+                    <div class="case-visual case-visual-beautyhub">
+                        <div class="case-visual-frame">
+                            <span class="case-visual-index">02</span>
+                            <span class="preview-icon" aria-hidden="true"><i class="fas fa-gem"></i></span>
+                            <span class="preview-label" data-i18n="beautyhub_name">BeautyHub</span>
+                            <span class="preview-sublabel" data-i18n="beautyhub_type">E-commerce</span>
+                            <span class="preview-note" data-i18n="project_preview_pending">Authentic screenshot coming soon</span>
+                        </div>
+                    </div>
+
+                    <div class="case-content">
+                        <div class="case-top-meta">
+                            <span class="case-index">02</span>
+                            <span class="case-sep" aria-hidden="true">/</span>
+                            <span class="case-category">
+                                <i class="fas fa-bag-shopping text-accent" aria-hidden="true"></i>
+                                <span data-i18n="beautyhub_type">E-commerce</span>
+                            </span>
+                        </div>
+
+                        <div class="case-title-block">
+                            <h3 class="case-title text-primary" data-i18n="beautyhub_name">BeautyHub</h3>
+                            <p class="case-subtitle text-accent" data-i18n="beautyhub_subtitle">E-commerce platform for selling cosmetic products.</p>
+                        </div>
+
+                        <p class="case-desc text-muted" data-i18n="beautyhub_desc">
+                            An E-commerce platform dedicated to online shopping for cosmetic products.
+                        </p>
+
+                        <dl class="case-spec-grid">
+                            <div class="case-spec-item case-spec-full">
+                                <dt data-i18n="meta_objective">Objective</dt>
+                                <dd data-i18n="beautyhub_objective">
+                                    Provide a clear online shopping experience dedicated to cosmetic product sales.
+                                </dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_category">Project Type</dt>
+                                <dd data-i18n="beautyhub_type">E-commerce</dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_scope">Key Features</dt>
+                                <dd data-i18n="beautyhub_scope">Cosmetic Product Sales</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
+
+                <!-- 03 — ReBook -->
+                <article class="glass-card case-study reveal-item">
+                    <div class="case-visual case-visual-rebook">
+                        <div class="case-visual-frame">
+                            <span class="case-visual-index">03</span>
+                            <span class="preview-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+                            <span class="preview-label" data-i18n="rebook_name">ReBook</span>
+                            <span class="preview-sublabel" data-i18n="rebook_type">Book Platform</span>
+                            <span class="preview-note" data-i18n="project_preview_pending">Authentic screenshot coming soon</span>
+                        </div>
+                    </div>
+
+                    <div class="case-content">
+                        <div class="case-top-meta">
+                            <span class="case-index">03</span>
+                            <span class="case-sep" aria-hidden="true">/</span>
+                            <span class="case-category">
+                                <i class="fas fa-book-open text-accent" aria-hidden="true"></i>
+                                <span data-i18n="rebook_type">Book Platform</span>
+                            </span>
+                        </div>
+
+                        <div class="case-title-block">
+                            <h3 class="case-title text-primary" data-i18n="rebook_name">ReBook</h3>
+                            <p class="case-subtitle text-accent" data-i18n="rebook_subtitle">Platform for buying, selling, and exchanging school and university books.</p>
+                        </div>
+
+                        <p class="case-desc text-muted" data-i18n="rebook_desc">
+                            A platform that allows students across Morocco to buy, sell, and exchange books at a lower cost, with simple search by title, category, academic field, and city.
+                        </p>
+
+                        <dl class="case-spec-grid">
+                            <div class="case-spec-item case-spec-full">
+                                <dt data-i18n="meta_objective">Objective</dt>
+                                <dd data-i18n="rebook_objective">
+                                    Enable students across Morocco to buy, sell, and exchange school and university books at a lower cost.
+                                </dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_audience">Target Audience</dt>
+                                <dd data-i18n="rebook_audience">Students across Morocco</dd>
+                            </div>
+                            <div class="case-spec-item">
+                                <dt data-i18n="meta_filters">Search Filters</dt>
+                                <dd>
+                                    <div class="tag-cloud">
+                                        <span class="tech-tag" data-i18n="filter_title">Title</span>
+                                        <span class="tech-tag" data-i18n="filter_category">Category</span>
+                                        <span class="tech-tag" data-i18n="filter_field">Academic Field</span>
+                                        <span class="tech-tag" data-i18n="filter_city">City</span>
+                                    </div>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
             </div>
 
-            <div class="projects-grid">
-                
-                <!-- Tailor Project (Client / PHP) -->
-                <div class="text-project-card glass-card reveal-up special-card" data-category="php">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-briefcase card-icon text-accent"></i>
-                        <span class="badge badge-warning pulse-badge" data-i18n="in_progress">In Progress</span>
-                    </div>
-                    <h3 class="mb-1 text-primary" data-i18n="tailor_title">Tailor Management Website</h3>
-                    <p class="text-sm fw-600 mb-1"><i class="fas fa-user-tie text-accent"></i> <span data-i18n="client_project">Client Project</span></p>
-                    <p class="text-muted text-sm mb-2" data-i18n="tailor_desc">A real-world ongoing project to help a local tailor manage customer requests, showcase services, and handle appointment bookings efficiently.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">HTML/CSS</span>
-                    </div>
-                    <div class="card-bottom mt-auto">
-                        <span class="text-xs text-muted" data-i18n="feat_booking">Appointment Booking, Services Listing</span>
-                    </div>
-                </div>
-
-                <!-- Recipe System (PHP) -->
-                <div class="text-project-card glass-card reveal-up delay-1" data-category="php">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-utensils card-icon text-primary"></i>
-                        <span class="badge badge-outline" data-i18n="completed">Completed</span>
-                    </div>
-                    <h3 class="mb-1" data-i18n="proj4_title">Recipe Management System</h3>
-                    <p class="text-muted text-sm mb-2" data-i18n="proj4_desc">A full-stack CRUD application to manage, add, and explore food recipes.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">Bootstrap</span>
-                    </div>
-                </div>
-
-                <!-- Weather App (JS) -->
-                <div class="text-project-card glass-card reveal-up delay-2" data-category="js">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-cloud-sun card-icon text-primary"></i>
-                        <span class="badge badge-outline" data-i18n="completed">Completed</span>
-                    </div>
-                    <h3 class="mb-1" data-i18n="proj1_title">Weather App</h3>
-                    <p class="text-muted text-sm mb-2" data-i18n="proj1_desc">A dynamic weather application fetching real-time data using a public API.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">JavaScript</span><span class="tech-tag">API</span><span class="tech-tag">CSS</span>
-                    </div>
-                </div>
-
-                <!-- Calculator (JS) -->
-                <div class="text-project-card glass-card reveal-up" data-category="js">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-calculator card-icon text-primary"></i>
-                        <span class="badge badge-outline" data-i18n="completed">Completed</span>
-                    </div>
-                    <h3 class="mb-1" data-i18n="proj2_title">Calculator</h3>
-                    <p class="text-muted text-sm mb-2" data-i18n="proj2_desc">A sleek, web-based calculator with essential mathematical operations.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">JavaScript</span><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
-                    </div>
-                </div>
-
-                <!-- To-Do List (JS) -->
-                <div class="text-project-card glass-card reveal-up delay-1" data-category="js">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-tasks card-icon text-primary"></i>
-                        <span class="badge badge-outline" data-i18n="completed">Completed</span>
-                    </div>
-                    <h3 class="mb-1" data-i18n="proj3_title">To-Do List</h3>
-                    <p class="text-muted text-sm mb-2" data-i18n="proj3_desc">A task management app to organize daily activities with local storage support.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">JavaScript</span><span class="tech-tag">DOM</span>
-                    </div>
-                </div>
-
-                <!-- E-commerce (HTML) -->
-                <div class="text-project-card glass-card reveal-up delay-2" data-category="html">
-                    <div class="card-top flex-between mb-1">
-                        <i class="fas fa-shopping-bag card-icon text-primary"></i>
-                        <span class="badge badge-outline" data-i18n="completed">Completed</span>
-                    </div>
-                    <h3 class="mb-1" data-i18n="proj5_title">E-commerce Website</h3>
-                    <p class="text-muted text-sm mb-2" data-i18n="proj5_desc">A responsive front-end design for an online store featuring product galleries.</p>
-                    <div class="tag-cloud mb-2">
-                        <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
-                    </div>
-                </div>
-
+            <div class="projects-github-bar text-center">
+                <a href="https://github.com/tasnimesahli" target="_blank" rel="noopener noreferrer" class="btn btn-outline interactive-btn">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <span data-i18n="view_github_profile">View GitHub Profile</span>
+                    <i class="fas fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+                </a>
             </div>
         </section>
 
-        <!-- CONTACT & HOBBIES -->
-        <section id="contact" class="section reveal-up mb-3">
+        <!-- 8. HOBBIES & INTERESTS -->
+        <section id="hobbies" class="section reveal-up">
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="hobbies_section_title">Hobbies & Interests</h2>
+                <div class="title-underline"></div>
+            </div>
+
             <div class="grid-2-col">
-                <!-- Hobbies -->
                 <div class="glass-card p-3">
-                    <h3 class="mb-2 text-primary" data-i18n="hobbies_title">My Hobbies</h3>
+                    <h3 class="card-heading text-primary mb-2" data-i18n="hobbies_title">What I Enjoy</h3>
                     <div class="hobbies-list">
-                        <div class="hobby-item"><i class="fas fa-laptop-code text-accent"></i> <span data-i18n="hobby_dev">Web Dev Learning</span></div>
-                        <div class="hobby-item"><i class="fas fa-paint-brush text-accent"></i> <span data-i18n="hobby_design">UI/UX Design</span></div>
-                        <div class="hobby-item"><i class="fas fa-palette text-accent"></i> <span data-i18n="hobby_canva">Canva Creations</span></div>
-                        <div class="hobby-item"><i class="fas fa-book-open text-accent"></i> <span data-i18n="hobby_learning">Continuous Learning</span></div>
-                    </div>
-                    <div class="mt-3">
-                        <h4 class="mb-1" data-i18n="collab_title">Collaboration</h4>
-                        <p class="text-sm text-muted mb-1"><i class="fas fa-check text-primary"></i> <span data-i18n="collab_team">Open to team projects & internships</span></p>
-                        <p class="text-sm text-muted"><i class="fas fa-check text-primary"></i> <span data-i18n="collab_freelance">Freelance-ready mindset</span></p>
+                        <div class="hobby-item">
+                            <i class="fas fa-laptop-code text-accent" aria-hidden="true"></i>
+                            <span data-i18n="hobby_dev">Web Dev Learning</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-paint-brush text-accent" aria-hidden="true"></i>
+                            <span data-i18n="hobby_design">UI/UX Design</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-palette text-accent" aria-hidden="true"></i>
+                            <span data-i18n="hobby_canva">Canva Creations</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-book-open text-accent" aria-hidden="true"></i>
+                            <span data-i18n="hobby_learning">Continuous Learning</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Contact Form -->
-                <div class="glass-card p-3">
-                    <h3 class="mb-1 text-primary" data-i18n="contact_form_title">Let's Connect</h3>
-                    
-                    <!-- Personal Info Header -->
-                    <div class="contact-personal-info mb-2 p-2">
-                        <div class="info-row"><i class="fas fa-user"></i> <span class="fw-600">Tasnime Sahli</span></div>
-                        <div class="info-row"><i class="fas fa-birthday-cake"></i> <span data-i18n="age">18 years old</span></div>
-                        <div class="info-row"><i class="fas fa-map-marker-alt"></i> <span data-i18n="location">Tangier, Morocco</span></div>
-                        <div class="info-row"><i class="fas fa-graduation-cap"></i> <span data-i18n="role">Web Developer & UI/UX Designer</span></div>
+                <div class="glass-card p-3 flex-col-center-start">
+                    <h3 class="card-heading text-primary mb-2" data-i18n="collab_title">Collaboration</h3>
+                    <div class="collab-list">
+                        <p class="collab-item text-muted">
+                            <i class="fas fa-check text-primary" aria-hidden="true"></i>
+                            <span data-i18n="collab_team">Open to team projects & internships</span>
+                        </p>
+                        <p class="collab-item text-muted">
+                            <i class="fas fa-check text-primary" aria-hidden="true"></i>
+                            <span data-i18n="collab_freelance">Freelance-ready mindset</span>
+                        </p>
                     </div>
-
-                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/xyklaedz" method="POST">
-                        <div class="form-group">
-                            <input type="text" name="name" id="name" required class="form-input interactive-input" placeholder=" ">
-                            <label for="name" data-i18n="name_placeholder">Your Name</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="email" id="email" required class="form-input interactive-input" placeholder=" ">
-                            <label for="email" data-i18n="email_placeholder">Your Email</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" name="subject" id="subject" required class="form-input interactive-input" placeholder=" ">
-                            <label for="subject" data-i18n="subject_placeholder">Subject</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="message" id="message" rows="4" required maxlength="500" class="form-input interactive-input" placeholder=" "></textarea>
-                            <label for="message" data-i18n="message_placeholder">Your Message</label>
-                            <div class="char-counter text-xs text-muted mt-1 text-right">Max 500 characters</div>
-                        </div>
-                        <button type="submit" class="btn btn-primary full-width interactive-btn" id="submitBtn">
-                            <span class="btn-text" data-i18n="send_button">Send Message</span>
-                            <i class="fas fa-spinner fa-spin d-none"></i>
-                        </button>
-                        <div id="formSuccess" class="form-success-msg d-none mt-1">
-                            <i class="fas fa-check-circle"></i> <span data-i18n="success_message">Message sent successfully!</span>
-                        </div>
-                    </form>
                 </div>
             </div>
         </section>
 
-        <footer class="footer text-center text-muted mb-2 reveal-up">
-            <p>&copy; 2026 Tasnime Sahli. <span data-i18n="footer_text">Built with passion.</span></p>
-        </footer>
+        <!-- 9. CONTACT -->
+        <section id="contact" class="section reveal-up">
+            <div class="section-header text-center">
+                <h2 class="section-title" data-i18n="contact_section_title">Contact</h2>
+                <p class="section-subtitle text-muted mx-auto" data-i18n="contact_intro">
+                    Have an internship opportunity, collaboration idea, or question? Feel free to send a message.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="glass-card contact-layout">
+                <div class="contact-info-panel">
+                    <h3 class="card-heading text-primary" data-i18n="contact_form_title">Let's Connect</h3>
+
+                    <div class="contact-personal-info">
+                        <div class="info-row">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            <span class="fw-600">Tasnime Sahli</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span data-i18n="location">Tangier, Morocco</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                            <span data-i18n="role">Full-Stack Developer & Designer</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:tasnimsahli97@gmail.com" class="contact-email-link">tasnimsahli97@gmail.com</a>
+                        </div>
+                        <div class="info-row">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            <a href="https://www.linkedin.com/in/tasnime-sahli-476ab13bb/" target="_blank" rel="noopener noreferrer" class="contact-profile-link interactive-link">
+                                <span data-i18n="linkedin_label">LinkedIn</span>
+                                <i class="fas fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="social-links-inline">
+                        <a href="https://github.com/tasnimesahli" target="_blank" rel="noopener noreferrer" class="interactive-btn" aria-label="GitHub" title="GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tasnime-sahli-476ab13bb/" target="_blank" rel="noopener noreferrer" class="interactive-btn" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:tasnimsahli97@gmail.com" class="interactive-btn" aria-label="Email" title="Email">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form" action="https://formspree.io/f/xyklaedz" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" id="name" required class="form-input interactive-input" placeholder=" " autocomplete="name">
+                        <label for="name" data-i18n="name_placeholder">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" id="email" required class="form-input interactive-input" placeholder=" " autocomplete="email">
+                        <label for="email" data-i18n="email_placeholder">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" id="subject" required class="form-input interactive-input" placeholder=" ">
+                        <label for="subject" data-i18n="subject_placeholder">Subject</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" id="message" rows="4" required maxlength="500" class="form-input interactive-input" placeholder=" "></textarea>
+                        <label for="message" data-i18n="message_placeholder">Your Message</label>
+                        <div class="char-counter text-xs text-muted" id="charCounter">0 / 500</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width interactive-btn" id="submitBtn">
+                        <span class="btn-text" data-i18n="send_button">Send Message</span>
+                        <i class="fas fa-spinner fa-spin d-none" aria-hidden="true"></i>
+                    </button>
+                    <div id="formSuccess" class="form-status form-success-msg d-none" role="status" aria-live="polite">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        <span data-i18n="success_message">Message sent successfully!</span>
+                    </div>
+                    <div id="formError" class="form-status form-error-msg d-none" role="alert" aria-live="assertive">
+                        <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
+                        <span data-i18n="error_message">Unable to send your message right now. Please try again or email me directly.</span>
+                    </div>
+                </form>
+            </div>
+        </section>
 
     </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#hero" class="logo">Tasnime<span class="logo-dot">.</span></a>
+                <p class="text-sm text-muted" data-i18n="role">Full-Stack Developer & Designer</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="#about" data-i18n="nav_about">About</a>
+                <a href="#skills" data-i18n="nav_skills">Skills</a>
+                <a href="#design" data-i18n="nav_design">Design</a>
+                <a href="#projects" data-i18n="nav_projects">Projects</a>
+                <a href="#contact" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="footer-social">
+                <a href="https://github.com/tasnimesahli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/tasnime-sahli-476ab13bb/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="mailto:tasnimsahli97@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center text-xs text-muted">
+            <p>&copy; 2026 Tasnime Sahli. <span data-i18n="footer_text">Built with care from Tangier, Morocco.</span></p>
+        </div>
+    </footer>
 
     <!-- Scripts -->
     <script src="js/translations.js"></script>
